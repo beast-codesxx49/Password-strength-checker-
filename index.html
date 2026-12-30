@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090609">
+<title>VANTA | Password Intelligence</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red:#ff244f;
+  --red2:#a9002c;
+  --bg:#090609;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  color:#fff;
+  font-family:Inter,sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(180,0,50,.30),transparent 38%),
+    radial-gradient(ellipse at 90% 85%,rgba(255,20,75,.17),transparent 35%),
+    radial-gradient(ellipse at 55% 40%,rgba(90,0,35,.18),transparent 45%),
+    linear-gradient(135deg,#080609,#180810 50%,#070609);
+  overflow-x:hidden;
+}
+
+.orb {
+  position:fixed;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.2;
+  pointer-events:none;
+  z-index:-1;
+  animation:float 12s infinite alternate ease-in-out;
+}
+
+.orb.one {
+  background:#ff003c;
+  top:-180px;
+  left:-120px;
+}
+
+.orb.two {
+  background:#a00045;
+  right:-150px;
+  bottom:-170px;
+  animation-delay:-5s;
+}
+
+@keyframes float {
+  to {transform:translate(100px,90px) scale(1.2);}
+}
+
+header {
+  width:min(1100px,92%);
+  margin:auto;
+  height:85px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.logo {
+  font-family:"Space Grotesk",sans-serif;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:5px;
+}
+
+.logo span {color:var(--red);}
+
+.header-tag {
+  font-size:10px;
+  letter-spacing:2px;
+  color:#b9a8b0;
+  padding:9px 13px;
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.035);
+  backdrop-filter:blur(15px);
+}
+
+main {
+  width:min(760px,92%);
+  margin:75px auto;
+  animation:enter .8s ease both;
+}
+
+@keyframes enter {
+  from {opacity:0;transform:translateY(25px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.hero {
+  text-align:center;
+  margin-bottom:38px;
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2.5px;
+  color:#ff718e;
+  padding:9px 14px;
+  border:1px solid rgba(255,50,95,.22);
+  border-radius:30px;
+  background:rgba(160,0,45,.10);
+  margin-bottom:22px;
+}
+
+.live-dot {
+  width:7px;
+  height:7px;
+  background:#ff315c;
+  border-radius:50%;
+  box-shadow:0 0 10px #ff315c;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {opacity:.35;transform:scale(.7);}
+}
+
+h1 {
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(38px,7vw,65px);
+  line-height:1.08;
+  letter-spacing:-3px;
+}
+
+h1 span {
+  background:linear-gradient(110deg,#ffb3c2,#ff315d,#a60037);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 5px 20px rgba(255,0,60,.2));
+}
+
+.subtitle {
+  color:#a99ba2;
+  font-size:14px;
+  line-height:1.8;
+  margin-top:17px;
+}
+
+.panel {
+  position:relative;
+  border:1px solid rgba(255,255,255,.105);
+  border-radius:22px;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 50%,rgba(255,20,65,.045)),
+    rgba(18,10,15,.72);
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.11),
+    0 0 45px rgba(155,0,40,.07);
+  overflow:hidden;
+}
+
+.panel::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:12%;
+  width:76%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#ff466d,transparent);
+}
+
+.input-panel {padding:27px;}
+
+.section-label {
+  color:#c9b9c1;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  margin-bottom:16px;
+  text-transform:uppercase;
+}
+
+.input-wrap {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:13px;
+  padding:5px 8px 5px 16px;
+  background:linear-gradient(120deg,rgba(255,255,255,.065),rgba(255,20,70,.035));
+  box-shadow:inset 0 2px 15px rgba(0,0,0,.25);
+  transition:.3s;
+}
+
+.input-wrap:focus-within {
+  border-color:rgba(255,55,95,.65);
+  box-shadow:0 0 0 4px rgba(255,35,80,.08),0 0 30px rgba(255,0,55,.09);
+}
+
+.input-icon {
+  color:#ff5778;
+  font-size:19px;
+}
+
+input {
+  flex:1;
+  min-width:0;
+  height:49px;
+  border:0;
+  outline:0;
+  color:white;
+  background:transparent;
+  font-family:inherit;
+  font-size:15px;
+}
+
+input::placeholder {color:#74666f;}
+
+.icon-btn {
+  width:40px;
+  height:40px;
+  flex-shrink:0;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:10px;
+  color:#c9b9c1;
+  background:rgba(255,255,255,.055);
+  cursor:pointer;
+  transition:.25s;
+}
+
+.icon-btn:hover {
+  color:white;
+  background:rgba(255,40,85,.16);
+  border-color:rgba(255,60,100,.35);
+  transform:translateY(-2px);
+}
+
+.input-hint {
+  color:#8b7d85;
+  font-size:11px;
+  margin-top:13px;
+}
+
+.strength-panel {
+  margin-top:17px;
+  padding:24px 26px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:15px;
+}
+
+.score-title {
+  color:#a99aa2;
+  font-size:11px;
+  letter-spacing:1.5px;
+  font-weight:700;
+}
+
+.score-number {
+  font-family:"Space Grotesk",sans-serif;
+  font-size:38px;
+  font-weight:700;
+  margin-top:7px;
+  display:inline-block;
+  transform-origin:center;
+}
+
+.score-number.bounce {
+  animation:numberBounce .38s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes numberBounce {
+  0% {transform:scale(1);}
+  35% {transform:scale(1.32) translateY(-4px);}
+  65% {transform:scale(.9);}
+  100% {transform:scale(1);}
+}
+
+.score-outof {color:#7e7179;font-size:13px;}
+
+.status {text-align:right;}
+
+.status-text {
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:#a89ba3;
+}
+
+.status-caption {
+  font-size:10px;
+  color:#776b73;
+  margin-top:7px;
+}
+
+.progress-track {
+  grid-column:1/-1;
+  height:7px;
+  background:rgba(255,255,255,.075);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  width:0%;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#a9002c,#ff244f,#ff8caa);
+  box-shadow:0 0 15px rgba(255,30,75,.65);
+  transition:width .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.check-panel {
+  margin-top:17px;
+  padding:26px;
+}
+
+.check-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.check-heading h2 {
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+.live-label {
+  font-size:9px;
+  letter-spacing:1.4px;
+  color:#ff6583;
+  background:rgba(255,30,75,.09);
+  padding:7px 10px;
+  border-radius:20px;
+  border:1px solid rgba(255,30,75,.15);
+}
+
+.check-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.check-item {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:47px;
+  padding:11px 13px;
+  border-radius:11px;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.065);
+  color:#a99ba2;
+  font-size:11px;
+  transition:.25s;
+}
+
+.check-icon {
+  width:21px;
+  height:21px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.06);
+  font-size:11px;
+  color:#82747d;
+  transition:.25s;
+}
+
+.check-item.pass {
+  color:#f4dce3;
+  border-color:rgba(255,55,95,.23);
+  background:linear-gradient(110deg,rgba(255,30,75,.10),rgba(255,255,255,.025));
+}
+
+.check-item.pass .check-icon {
+  color:white;
+  background:linear-gradient(135deg,#ff315d,#a90037);
+  box-shadow:0 0 13px rgba(255,30,75,.35);
+}
+
+.generator-panel {
+  margin-top:17px;
+  padding:24px 26px;
+}
+
+.generator-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.generator-top h2 {
+  font-size:13px;
+  letter-spacing:.8px;
+}
+
+.generator-top span {
+  font-size:10px;
+  color:#897a83;
+}
+
+.generated {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(0,0,0,.19);
+  border-radius:11px;
+}
+
+.generated output {
+  flex:1;
+  min-width:0;
+  overflow-wrap:anywhere;
+  color:#e7dce1;
+  font-family:monospace;
+  font-size:12px;
+}
+
+.generate-btn {
+  width:100%;
+  margin-top:15px;
+  height:49px;
+  border:1px solid rgba(255,70,105,.35);
+  border-radius:11px;
+  color:white;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.1px;
+  font-family:inherit;
+  cursor:pointer;
+  background:linear-gradient(110deg,#780020,#d20b42 55%,#8f002e);
+  box-shadow:0 7px 25px rgba(175,0,50,.22),inset 0 1px rgba(255,255,255,.15);
+  transition:.3s;
+}
+
+.generate-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 35px rgba(255,0,65,.3);
+  filter:brightness(1.15);
+}
+
+.generate-btn:active {transform:scale(.98);}
+
+footer {
+  text-align:center;
+  color:#776a72;
+  font-size:10px;
+  line-height:1.8;
+  margin-top:27px;
+}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,20px);
+  padding:13px 20px;
+  border:1px solid rgba(255,75,110,.35);
+  border-radius:12px;
+  color:#fff;
+  background:rgba(35,8,18,.92);
+  backdrop-filter:blur(20px);
+  box-shadow:0 10px 40px rgba(0,0,0,.4);
+  font-size:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  z-index:10;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:520px) {
+  main {margin-top:48px;}
+  h1 {letter-spacing:-2px;}
+  .input-panel,.check-panel,.generator-panel {padding:20px;}
+  .strength-panel {padding:20px;}
+  .check-grid {grid-template-columns:1fr;gap:9px;}
+  .header-tag {font-size:8px;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<header>
+  <div class="logo">VAN<span>T</span>A.</div>
+  <div class="header-tag">✦ SECURITY LAB / 001</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">
+    <span class="live-dot"></span>
+    ADVANCED PASSWORD ANALYSIS
+  </div>
+
+  <h1>Think Secure.<br><span>Stay Protected.</span></h1>
+
+  <p class="subtitle">
+    Discover how strong your password really is.<br>
+    Analyze, improve and protect your digital identity.
+  </p>
+</section>
+
+<section class="panel input-panel">
+  <div class="section-label">Enter your password</div>
+
+  <div class="input-wrap">
+    <span class="input-icon">◈</span>
+
+    <input type="password" id="password"
+      placeholder="Type your password here..."
+      autocomplete="off" spellcheck="false">
+
+    <button class="icon-btn" id="toggleBtn"
+      type="button" aria-label="Show password">◉</button>
+  </div>
+
+  <p class="input-hint">
+    Your password is analyzed locally in this browser.
+  </p>
+</section>
+
+<section class="panel strength-panel">
+  <div>
+    <div class="score-title">SECURITY SCORE</div>
+    <span class="score-number" id="score">0</span>
+    <span class="score-outof">/ 100</span>
+  </div>
+
+  <div class="status">
+    <div class="status-text" id="status">WAITING</div>
+    <div class="status-caption" id="statusCaption">
+      Enter a password
+    </div>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+</section>
+
+<section class="panel check-panel">
+  <div class="check-heading">
+    <h2>SECURITY CHECKLIST</h2>
+    <span class="live-label">● LIVE ANALYSIS</span>
+  </div>
+
+  <div class="check-grid">
+    <div class="check-item" id="c1">
+      <span class="check-icon">○</span>
+      <span>At least 8 characters</span>
+    </div>
+
+    <div class="check-item" id="c2">
+      <span class="check-icon">○</span>
+      <span>Uppercase letters (A-Z)</span>
+    </div>
+
+    <div class="check-item" id="c3">
+      <span class="check-icon">○</span>
+      <span>Lowercase letters (a-z)</span>
+    </div>
+
+    <div class="check-item" id="c4">
+      <span class="check-icon">○</span>
+      <span>Numbers (0-9)</span>
+    </div>
+
+    <div class="check-item" id="c5">
+      <span class="check-icon">○</span>
+      <span>Special characters (!@#$)</span>
+    </div>
+
+    <div class="check-item" id="c6">
+      <span class="check-icon">○</span>
+      <span>At least 12 characters</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel generator-panel">
+  <div class="generator-top">
+    <h2>✦ STRONG PASSWORD GENERATOR</h2>
+    <span>RANDOM & SECURE</span>
+  </div>
+
+  <div class="generated">
+    <output id="generatedPassword">
+      Your password will appear here
+    </output>
+    <button class="icon-btn" id="copyBtn"
+      type="button" aria-label="Copy generated password">▢</button>
+  </div>
+
+  <button class="generate-btn" id="generateBtn" type="button">
+    ✦ GENERATE STRONG PASSWORD
+  </button>
+</section>
+
+<footer>
+  VANTA SECURITY LAB © 2026<br>
+  Your privacy matters. Password analysis stays on your device.
+</footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const passwordInput = document.getElementById("password");
+const scoreElement = document.getElementById("score");
+const statusElement = document.getElementById("status");
+const captionElement = document.getElementById("statusCaption");
+const progressElement = document.getElementById("progress");
+const toastElement = document.getElementById("toast");
+
+let previousScore = -1;
+let toastTimer;
+
+function showToast(message) {
+  toastElement.textContent = message;
+  toastElement.classList.add("show");
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toastElement.classList.remove("show");
+  },2200);
+}
+
+function setCheck(id,passed) {
+  const item = document.getElementById(id);
+  const icon = item.querySelector(".check-icon");
+
+  item.classList.toggle("pass",passed);
+  icon.textContent = passed ? "✓" : "○";
+}
+
+function updateScore(score,label,caption) {
+  if(score !== previousScore) {
+    scoreElement.classList.remove("bounce");
+    void scoreElement.offsetWidth;
+    scoreElement.classList.add("bounce");
+  }
+
+  previousScore = score;
+  scoreElement.textContent = score;
+  statusElement.textContent = label;
+  captionElement.textContent = caption;
+  progressElement.style.width = score + "%";
+}
+
+function analyzePassword(password) {
+  const checks = {
+    c1:password.length >= 8,
+    c2:/[A-Z]/.test(password),
+    c3:/[a-z]/.test(password),
+    c4:/[0-9]/.test(password),
+    c5:/[^A-Za-z0-9]/.test(password),
+    c6:password.length >= 12
+  };
+
+  Object.entries(checks).forEach(([id,passed]) => {
+    setCheck(id,passed);
+  });
+
+  if(!password) {
+    updateScore(0,"WAITING","Enter a password");
+    return;
+  }
+
+  let score = 0;
+
+  if(checks.c1) score += 15;
+  if(checks.c2) score += 15;
+  if(checks.c3) score += 15;
+  if(checks.c4) score += 15;
+  if(checks.c5) score += 15;
+  if(checks.c6) score += 10;
+
+  if(password.length >= 16) score += 10;
+  if(password.length >= 20) score += 5;
+
+  const lower = password.toLowerCase();
+
+  const commonPasswords = [
+    "password","password123","12345678",
+    "qwerty","admin","letmein","welcome"
+  ];
+
+  if(commonPasswords.includes(lower)) {
+    score = Math.min(score,15);
+  }
+
+  if(/(.)\1{3,}/.test(password)) score -= 15;
+  if(/1234|2345|3456|4567|5678|6789/.test(password)) score -= 10;
+  if(/abcd|bcde|cdef|qwerty/i.test(password)) score -= 10;
+
+  score = Math.max(0,Math.min(100,score));
+
+  let label,caption;
+
+  if(score < 30) {
+    label = "WEAK";
+    caption = "Needs improvement";
+  } else if(score < 50) {
+    label = "FAIR";
+    caption = "Getting better";
+  } else if(score < 75) {
+    label = "GOOD";
+    caption = "Decent protection";
+  } else if(score < 90) {
+    label = "STRONG";
+    caption = "Great protection";
+  } else {
+    label = "EXCELLENT";
+    caption = "Excellent pattern";
+  }
+
+  updateScore(score,label,caption);
+}
+
+passwordInput.addEventListener("input",() => {
+  analyzePassword(passwordInput.value);
+});
+
+document.getElementById("toggleBtn").addEventListener("click",() => {
+  const hidden = passwordInput.type === "password";
+
+  passwordInput.type = hidden ? "text" : "password";
+  document.getElementById("toggleBtn").textContent =
+    hidden ? "◎" : "◉";
+});
+
+function secureRandomIndex(max) {
+  const array = new Uint32Array(1);
+  const limit = Math.floor(4294967296 / max) * max;
+  let value;
+
+  do {
+    crypto.getRandomValues(array);
+    value = array[0];
+  } while(value >= limit);
+
+  return value % max;
+}
+
+function generateSecurePassword(length=20) {
+  const groups = [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "abcdefghijklmnopqrstuvwxyz",
+    "0123456789",
+    "!@#$%^&*()-_=+?"
+  ];
+
+  const all = groups.join("");
+
+  const result = groups.map(group =>
+    group[secureRandomIndex(group.length)]
+  );
+
+  while(result.length < length) {
+    result.push(all[secureRandomIndex(all.length)]);
+  }
+
+  for(let i=result.length-1;i>0;i--) {
+    const j=secureRandomIndex(i+1);
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+
+  return result.join("");
+}
+
+document.getElementById("generateBtn").addEventListener("click",() => {
+  const generated = generateSecurePassword();
+
+  document.getElementById("generatedPassword").textContent = generated;
+  passwordInput.value = generated;
+  analyzePassword(generated);
+  showToast("Strong password generated!");
+});
+
+document.getElementById("copyBtn").addEventListener("click",async () => {
+  const generated = document.getElementById("generatedPassword").textContent;
+
+  if(generated === "Your password will appear here") {
+    showToast("Generate a password first!");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(generated);
+    showToast("Password copied successfully!");
+  } catch(error) {
+    showToast("Copy unavailable. Please use HTTPS or localhost.");
+  }
+});
+</script>
+
+</body>
+</html>
